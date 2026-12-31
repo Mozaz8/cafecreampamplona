@@ -1,0 +1,201 @@
+/* Café Cream · versión 2 — una sola tinta sobre un solo fondo, con los colores de la carta impresa */
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url("eb-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url("eb-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; font-display: swap; src: url("eb-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; font-display: swap; src: url("eb-garamond-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("eb-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 700; font-style: normal; font-display: swap; src: url("eb-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Abril Fatface"; font-weight: 400; font-style: normal; font-display: swap; src: url("abril-fatface-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --fondo: #FFBA02;   /* mostaza de la carta impresa */
+  --tinta: #684829;   /* marrón del texto de la carta (4,8:1 sobre el fondo) */
+  --papel: #FFF6E2;       /* fondo de las ventanas */
+  --papel-tinta: #684829; /* texto de las ventanas */
+  --logo-pre: min(80vw, 460px);
+  --barra: 60px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--barra); }
+body {
+  margin: 0; background: var(--fondo); color: var(--tinta); color-scheme: light; overflow-x: clip;
+  font: 500 18px/1.45 "EB Garamond", Garamond, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 3px; }
+
+/* ---------- Barra fija: Carta · logo · Contacto ---------- */
+.barra { position: fixed; z-index: 10; top: 0; left: 0; right: 0; height: var(--barra);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 18px; background: var(--fondo); }
+.barra a { text-decoration: none; font-size: 22px; font-style: italic; font-weight: 500; padding: 8px 2px; }
+.barra a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.barra .a-contacto { justify-self: end; }
+.barra__logo { width: 116px; height: auto; }
+
+/* ---------- Portada: titular que cambia de letra ---------- */
+.portada { padding: calc(var(--barra) + 8px) 12px 0; text-align: center; }
+.titular { margin: 0; font-family: "EB Garamond", serif; font-weight: 400; text-transform: uppercase;
+  font-size: min(12.4vw, 196px); line-height: min(11.4vw, 180px); letter-spacing: -.01em; }
+.titular span { display: block; }
+.titular.alt { font-family: "Abril Fatface", serif; font-size: min(10.6vw, 168px); letter-spacing: 0; }
+.subtitulo { margin: 26px 0 0; font-size: 22px; font-style: italic; text-wrap: balance; }
+.avisos { margin: 14px auto 0; max-width: 60ch; font-size: 16px; line-height: 1.5; text-wrap: balance; }
+
+/* ---------- Cuatro dibujos (en lugar de fotos) ---------- */
+.dibujos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0; padding: 0 12px; }
+.dibujo { aspect-ratio: 1; background: var(--tinta); color: var(--fondo); display: grid; place-items: center; }
+.dibujo svg { width: 72%; height: auto; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.dibujo--pinta svg { width: auto; height: 74%; }
+.dibujo:hover svg { transform: rotate(-5deg) scale(1.05); }
+
+/* ---------- Cerveza: lo que más vendemos, al frente de la carta ---------- */
+.cerveza { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; margin: 0 0 40px; padding: 22px 20px;
+  background: var(--tinta); color: var(--fondo); }
+.cerveza svg { width: 92px; height: auto; }
+.cerveza h3 { margin: 0; font: 400 32px/1.02 "Abril Fatface", serif; text-transform: uppercase; }
+.cerveza p { margin: 8px 0 0; font-size: 22px; font-style: italic; line-height: 1.3; }
+.cerveza p + p { margin-top: 2px; font-size: 17px; font-style: normal; }
+
+/* ---------- Carta, corta y en columnas ---------- */
+.carta { padding: 64px 18px 20px; max-width: 1240px; margin: 0 auto; }
+.carta__titulo { margin: 0 0 30px; text-align: center; font: 400 min(13vw, 120px)/1 "Abril Fatface", serif; text-transform: uppercase; }
+.columnas { column-gap: 48px; }
+.bloque { break-inside: avoid; margin: 0 0 34px; }
+.bloque h3 { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  font: 400 30px/1.1 "Abril Fatface", serif; text-transform: uppercase; letter-spacing: .01em; }
+.bloque h3 small { font: italic 500 16px/1 "EB Garamond", serif; text-transform: none; letter-spacing: 0; }
+.platos { list-style: none; margin: 0; padding: 0; }
+.plato { padding-top: 10px; }
+.plato__linea { display: flex; align-items: baseline; gap: 6px; }
+.plato__nombre { margin: 0; flex: 0 1 auto; min-width: 0; font-size: 20px; font-weight: 500; font-style: italic; line-height: 1.2; }
+.plato__nombre svg { display: inline-block; width: 14px; height: 14px; margin-left: 4px; vertical-align: -1px; }
+.plato__puntos { flex: 1 1 0; min-width: 12px; border-bottom: 2px dotted currentColor; transform: translateY(-.3em); }
+.precio { flex: none; font-size: 20px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.plato__desc { margin: 2px 0 0; font-size: 15.5px; line-height: 1.35; font-weight: 400; }
+.nota { margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
+.caja { margin: 14px 0 0; padding: 12px 14px; border: 2px dotted currentColor; border-radius: 14px; font-size: 16.5px; line-height: 1.4; }
+.caja p { margin: 0; }
+.caja p + p { margin-top: 4px; }
+.caja strong { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.boton { display: block; margin: 16px auto 0; padding: 12px 34px 11px; min-height: 48px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--tinta); color: var(--fondo); font-size: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.boton:hover { filter: brightness(.9); }
+
+/* ---------- Pie ---------- */
+.pie { padding: 56px 18px 20px; max-width: 1240px; margin: 0 auto; }
+.pie address { font-style: italic; font-size: 30px; line-height: 1.3; display: grid; gap: 6px; }
+.pie address a { text-decoration: none; }
+.pie address a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.pie__bajo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 56px;
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.pie__bajo a, .pie__bajo button { text-decoration: none; background: none; border: 0; padding: 6px 0; cursor: pointer; letter-spacing: inherit; text-transform: inherit; font-weight: inherit; }
+.pie__bajo a:hover, .pie__bajo button:hover { text-decoration: underline; }
+
+/* ---------- Sello que gira (como el de Chata's, con «La hostelería del cariño») ---------- */
+.sello { position: fixed; z-index: 9; right: 14px; bottom: 14px; width: 78px; height: 78px; pointer-events: none; }
+.sello__giro { animation: gira 22s linear infinite; transform-origin: 50% 50%; }
+.sello text { font: 600 10.6px "EB Garamond", serif; letter-spacing: .12em; text-transform: uppercase; fill: var(--tinta); }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* ---------- Animación de entrada: el logo se monta y viaja a la barra ---------- */
+.precarga { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: var(--fondo); transition: background-color .55s .25s ease; }
+html.cargando .precarga { display: grid; }
+html.cargando .barra__logo { opacity: 0; }
+.precarga.sale { background-color: transparent; }
+.precarga-logo { width: var(--logo-pre); aspect-ratio: 960 / 395; transform-origin: 50% 0; transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
+.precarga-ani { position: relative; width: 100%; height: 100%; animation: latido .5s 1.55s ease-in-out both; }
+.pl { position: absolute; overflow: hidden; }
+.pl img { display: block; width: 100%; height: 100%; animation: letra .7s cubic-bezier(.2, .9, .25, 1) both; }
+.pl.marco-ai { left: 0.308%; top: 0.750%; width: 47.071%; height: 73.500%; }
+.pl.marco-ad { left: 52.621%; top: 1.250%; width: 46.968%; height: 73.250%; }
+.pl.marco-bi { left: 6.064%; top: 80.250%; width: 42.652%; height: 18.250%; }
+.pl.marco-bd { left: 51.285%; top: 80.250%; width: 42.549%; height: 18.250%; }
+.pl.l1 { left: 12.641%; top: 32.500%; width: 8.325%; height: 33.000%; }
+.pl.l2 { left: 21.069%; top: 42.000%; width: 7.914%; height: 23.250%; }
+.pl.l3 { left: 28.880%; top: 42.000%; width: 6.372%; height: 23.250%; }
+.pl.l4 { left: 35.149%; top: 42.000%; width: 6.783%; height: 23.250%; }
+.pl.tilde { left: 37.513%; top: 36.000%; width: 2.055%; height: 5.500%; }
+.pl.l5 { left: 47.482%; top: 32.500%; width: 8.428%; height: 33.000%; }
+.pl.l6 { left: 56.012%; top: 41.750%; width: 7.400%; height: 23.500%; }
+.pl.l7 { left: 63.412%; top: 42.000%; width: 6.680%; height: 23.250%; }
+.pl.l8 { left: 69.990%; top: 42.000%; width: 7.914%; height: 23.250%; }
+.pl.l9 { left: 77.801%; top: 42.000%; width: 9.558%; height: 23.000%; }
+.pl.marco-ai, .pl.marco-ad, .pl.marco-bi, .pl.marco-bd { overflow: visible; }
+.pl.marco-ai img, .pl.marco-bi img { animation: abre-izq .9s .1s cubic-bezier(.6, 0, .25, 1) both; }
+.pl.marco-ad img, .pl.marco-bd img { animation: abre-der .9s .1s cubic-bezier(.6, 0, .25, 1) both; }
+.pl.l1 img { animation-delay: .40s; } .pl.l2 img { animation-delay: .47s; } .pl.l3 img { animation-delay: .54s; }
+.pl.l4 img { animation-delay: .61s; } .pl.l5 img { animation-delay: .72s; } .pl.l6 img { animation-delay: .79s; }
+.pl.l7 img { animation-delay: .86s; } .pl.l8 img { animation-delay: .93s; } .pl.l9 img { animation-delay: 1s; }
+.pl.tilde { overflow: visible; }
+.pl.tilde img { animation: tilde .7s 1.2s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes letra { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes abre-izq { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes abre-der { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tilde {
+  0%   { transform: translateY(-420%) rotate(-30deg); opacity: 0; }
+  55%  { transform: translateY(18%) rotate(6deg); opacity: 1; }
+  78%  { transform: translateY(-10%) rotate(-2deg); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes latido { 0%, 100% { transform: none; } 45% { transform: scale(1.04, .97); } }
+html.entra .titular, html.entra .subtitulo, html.entra .avisos { animation: sube .7s .2s both; }
+html.entra .barra a:not(:has(img)) { animation: aparece .7s .3s both; }
+@keyframes sube { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Ventanas ---------- */
+.ventana { width: min(720px, calc(100vw - 24px)); max-height: min(88vh, 1000px); padding: 0; border: 2px solid var(--tinta); border-radius: 16px;
+  background: var(--papel); color: var(--papel-tinta); overscroll-behavior: contain; }
+.ventana::backdrop { background: rgba(30, 26, 20, .55); }
+.ventana-cab { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--fondo); color: var(--tinta); }
+.ventana-cab h2 { margin: 0; font: 400 28px/1 "Abril Fatface", serif; text-transform: uppercase; }
+.cerrar { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--tinta); color: var(--fondo); font: 700 26px/1 system-ui, sans-serif; cursor: pointer; }
+.ventana-cuerpo { padding: 6px 18px 22px; }
+.aviso-al { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--fondo); color: var(--tinta); font-size: 17px; font-weight: 600; }
+.ventana-cuerpo h4 { margin: 20px 0 2px; font: 400 21px/1.2 "Abril Fatface", serif; text-transform: uppercase; }
+.ventana-cuerpo ul { list-style: none; margin: 0; padding: 0; }
+.ventana-cuerpo li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--papel-tinta) 22%, transparent); }
+.al-plato { flex: 1 1 190px; font-size: 18px; font-style: italic; }
+.al-lista { display: flex; flex-wrap: wrap; gap: 5px; }
+.al { padding: 3px 10px 2px; border-radius: 99px; background: var(--fondo); color: var(--tinta); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.al--trazas { background: transparent; color: inherit; border: 1.5px dashed var(--papel-tinta); }
+.al--revision { background: var(--papel-tinta); color: var(--papel); }
+.al--ninguno { background: transparent; color: inherit; border: 1.5px solid var(--papel-tinta); }
+.ventana-nota { margin: 16px 0 0; font-size: 15px; line-height: 1.5; }
+.ventana-cuerpo .al-sin { flex: 1 1 100%; margin: 2px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.35; }
+.ventana-cuerpo .al-sin li { display: block; padding: 2px 0 0; border: 0; }
+.al--trazas { white-space: normal; }
+.texto-legal h3 { margin: 20px 0 4px; font-size: 20px; font-weight: 700; }
+.texto-legal p { margin: 6px 0 0; font-size: 16.5px; line-height: 1.5; }
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 900px) {
+  :root { --barra: 70px; }
+  .barra { padding: 0 30px; }
+  .barra a { font-size: 26px; }
+  .barra__logo { width: 150px; }
+  .subtitulo { font-size: 30px; }
+  .dibujos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0 30px; margin-top: 56px; }
+  .carta { padding: 96px 30px 20px; }
+  .columnas { column-count: 3; }
+  .cerveza { gap: 40px; padding: 34px 48px; margin-bottom: 56px; }
+  .cerveza svg { width: 150px; }
+  .cerveza h3 { font-size: 64px; }
+  .cerveza p { font-size: 30px; }
+  .cerveza p + p { font-size: 20px; }
+  .pie { padding: 72px 30px 24px; }
+  .pie address { font-size: 34px; }
+  .sello { width: 96px; height: 96px; right: 24px; bottom: 24px; }
+}
+@media (min-width: 620px) and (max-width: 899px) { .columnas { column-count: 2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sello__giro { animation: none; }
+  .precarga { display: none !important; }
+  .dibujo svg { transition: none; }
+}
